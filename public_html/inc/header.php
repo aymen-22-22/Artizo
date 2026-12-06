@@ -18,11 +18,14 @@ $appName = $config['app_name'];
   <link rel="manifest" href="<?= e(url('manifest.json')) ?>">
   <link rel="icon" href="<?= e(url('assets/icons/icon-192.png')) ?>">
   <link rel="apple-touch-icon" href="<?= e(url('assets/icons/icon-192.png')) ?>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="<?= e(url('assets/css/app.css')) ?>" rel="stylesheet">
 </head>
-<body data-base="<?= e(url('')) ?>">
+<body class="has-tabbar" data-base="<?= e(url('')) ?>">
 <nav class="navbar navbar-expand-lg navbar-dark bg-brand sticky-top shadow-sm">
   <div class="container">
     <a class="navbar-brand fw-bold" href="<?= e(url('index.php')) ?>">

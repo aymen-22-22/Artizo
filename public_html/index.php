@@ -52,7 +52,7 @@ require __DIR__ . '/inc/header.php';
   <p class="mb-0">Tenues traditionnelles, tapis, cuivre ciselé et saveurs du terroir — directement des artisans, expédiés par EMS dans le monde entier.</p>
 </section>
 
-<form class="row g-2 mb-3" method="get" role="search">
+<form id="filtres" class="row g-2 mb-3" method="get" role="search">
   <div class="col-12 col-md-6">
     <input class="form-control" type="search" name="q" value="<?= e($q) ?>" placeholder="Rechercher un produit…" aria-label="Rechercher">
   </div>

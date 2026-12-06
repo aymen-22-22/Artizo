@@ -16,7 +16,13 @@
   --bs-link-color: #1F4E79; --bs-link-hover-color: #163A5A;
   --bs-link-color-rgb: 31,78,121; --bs-link-hover-color-rgb: 22,58,90;
 }
-body { background: var(--sand); color: var(--ink); }
+body {
+  background: var(--sand); color: var(--ink);
+  font-family: 'Inter', 'Tajawal', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .navbar-brand { letter-spacing: -.01em; }
+[dir="rtl"] body, :lang(ar) { font-family: 'Tajawal', 'Inter', system-ui, sans-serif; }
 .bg-brand { background: var(--brand) !important; }
 .text-brand { color: var(--brand) !important; }
 
@@ -48,8 +54,46 @@ body { background: var(--sand); color: var(--ink); }
 .gallery-thumb { width: 72px; height: 72px; object-fit: cover; border-radius: .5rem; cursor: pointer; opacity: .7; border: 2px solid transparent; }
 .gallery-thumb.active, .gallery-thumb:hover { opacity: 1; border-color: var(--brand); }
 
-/* Bouton panier collant (mobile) */
-.sticky-cart { position: fixed; right: 1rem; bottom: 1rem; z-index: 1030; border-radius: 2rem; }
+/* ---------- Mobile : barre d'onglets en bas ---------- */
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 1030;
+  display: flex; background: #fff; border-top: 1px solid var(--soft);
+  box-shadow: 0 -2px 12px rgba(30,42,51,.06);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tabbar-item { flex: 1; position: relative; margin: 0; }
+.tabbar-item, .tabbar-item button {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 58px; color: var(--muted); text-decoration: none; font-size: .7rem; font-weight: 500;
+}
+.tabbar-item button { width: 100%; background: none; border: 0; padding: 0; }
+.tabbar-item i { font-size: 1.35rem; line-height: 1; }
+.tabbar-item.active { color: var(--brand); font-weight: 700; }
+.tabbar-item.active::before {
+  content: ""; position: absolute; top: 0; left: 30%; right: 30%; height: 3px;
+  border-radius: 0 0 3px 3px; background: var(--brand);
+}
+.tabbar-badge {
+  position: absolute; top: 6px; left: calc(50% + 6px); min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 9px; background: var(--copper); color: #1a1a1a; font-size: .68rem; line-height: 18px; text-align: center;
+}
+@media (max-width: 991.98px) {
+  body.has-tabbar { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  /* Cibles tactiles confortables (≥ 44 px) */
+  .btn, .form-control, .form-select { min-height: 44px; }
+  .btn-sm { min-height: 36px; }
+  main.container { padding-left: .85rem; padding-right: .85rem; }
+  .hero { padding: 1.5rem 1.1rem; border-radius: 1rem; }
+  .hero h1 { font-size: 1.5rem; }
+  .product-card .card-body { padding: .6rem .7rem .75rem; }
+  .product-card .card-title { font-size: .88rem; }
+  .price-dzd { font-size: 1rem; }
+  .price-fx { font-size: .75rem; }
+  .row.g-3 { --bs-gutter-x: .65rem; --bs-gutter-y: .65rem; }
+  .footer { padding-bottom: 1rem !important; }
+}
+/* Pas d'effet de survol sur écrans tactiles */
+@media (hover: none) { .product-card:hover { transform: none; box-shadow: none; } }
 
 /* Cartes de formulaire de paiement */
 .test-card { background: #FBF3E2; border: 1px dashed var(--copper); border-radius: .6rem; }

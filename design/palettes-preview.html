@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artisanat DZ — Aperçu des palettes</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#eee;color:#222}
+.switch{position:sticky;top:0;z-index:10;background:#fff;display:flex;gap:.5rem;justify-content:center;padding:.7rem;box-shadow:0 2px 8px rgba(0,0,0,.08);flex-wrap:wrap}
+.switch button{border:1px solid #ccc;background:#fff;padding:.5rem 1rem;border-radius:2rem;cursor:pointer;font-weight:600}
+.switch button.on{background:#222;color:#fff;border-color:#222}
+.theme{display:none;background:var(--bg);color:var(--ink);padding-bottom:2rem}
+.theme.on{display:block}
+body.all .theme{display:block;border-bottom:6px solid #999}
+.A{--p:#A3411F;--ph:#7C2F15;--acc:#C8893E;--sec:#C8893E;--bg:#FAF6F0;--surf:#fff;--ink:#2B211B;--mut:#6E6259;--ok:#5E7A3A;--soft:#F1E4D3}
+.B{--p:#1F4E79;--ph:#163A5A;--acc:#D9A441;--sec:#B5532E;--bg:#FBF8F2;--surf:#fff;--ink:#1E2A33;--mut:#6B7680;--ok:#2E7D5B;--soft:#E6EDF4}
+.C{--p:#2D2A6E;--ph:#1E1C4F;--acc:#E3A33B;--sec:#C86B5A;--bg:#F5EFE6;--surf:#fff;--ink:#1C1A24;--mut:#7A7268;--ok:#3F7D4E;--soft:#E9E6F3}
+nav{background:var(--p);color:#fff;padding:.9rem 0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 1rem}
+nav .wrap{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+nav b{font-size:1.2rem}nav a{color:rgba(255,255,255,.85);text-decoration:none}
+nav .sp{flex:1}.pill{background:var(--acc);color:#1a1a1a;border-radius:1rem;padding:0 .45rem;font-size:.8rem;font-weight:700}
+.btn{display:inline-block;border:0;border-radius:.5rem;padding:.6rem 1.1rem;font-weight:600;cursor:pointer;font-size:.95rem}
+.bp{background:var(--p);color:#fff}.bp:hover{background:var(--ph)}
+.bo{background:transparent;border:2px solid var(--p);color:var(--p)}
+.ba{background:var(--acc);color:#1a1a1a}.bl{background:#fff;color:var(--p)}
+h2.t{margin:1.5rem 0 .3rem}.mut{color:var(--mut)}
+.hero{margin-top:1.2rem;border-radius:1rem;padding:2.2rem 1.6rem;color:#fff;background:linear-gradient(135deg,var(--p),var(--sec))}
+.hero h1{margin:0 0 .4rem;font-family:Georgia,serif}.hero p{opacity:.9;margin:0 0 1rem}
+.sw{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.6rem}
+.sw div{width:110px;background:var(--surf);border-radius:.6rem;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08);font-size:.75rem}
+.sw span{display:block;height:54px}.sw p{margin:.35rem .5rem}
+.chips{display:flex;gap:.5rem;margin:1rem 0;flex-wrap:wrap}
+.chip{padding:.35rem .9rem;border-radius:2rem;border:1.5px solid var(--p);color:var(--p);font-size:.9rem}.chip.on{background:var(--p);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+.card{background:var(--surf);border-radius:.9rem;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06);transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.img{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:3.2rem;background:var(--soft)}
+.cb{padding:.8rem 1rem 1rem}.badge{display:inline-block;background:var(--soft);color:var(--ph);font-size:.75rem;padding:.15rem .55rem;border-radius:1rem;font-weight:600}
+.badge.ok{background:var(--ok);color:#fff}
+.cb h3{font-size:1rem;margin:.5rem 0}.price{font-weight:800;color:var(--p);font-size:1.1rem}.fx{font-size:.82rem;color:var(--mut)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+@media(max-width:760px){.row{grid-template-columns:1fr}}
+.panel{background:var(--surf);border-radius:.9rem;padding:1.2rem;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.line{display:flex;justify-content:space-between;padding:.4rem 0;border-bottom:1px solid var(--soft)}
+.tot{font-weight:800;color:var(--p);font-size:1.2rem;border:0}
+input{width:100%;padding:.6rem;border:1px solid #d6d0c8;border-radius:.5rem;margin:.3rem 0 .7rem;font-size:.95rem}
+input:focus{outline:2px solid var(--acc);border-color:var(--acc)}
+.alert{padding:.7rem 1rem;border-radius:.5rem;margin:.4rem 0;font-size:.9rem}
+.a-ok{background:color-mix(in srgb,var(--ok) 15%,#fff);color:var(--ok);border-left:4px solid var(--ok)}
+.a-w{background:color-mix(in srgb,var(--acc) 18%,#fff);color:#6b4a10;border-left:4px solid var(--acc)}
+.a-e{background:#fbe9e7;color:#a12a1a;border-left:4px solid #c0392b}
+footer{margin-top:2rem;background:var(--soft);padding:1rem 0;font-size:.85rem;color:var(--mut)}
+.label{background:var(--ink);color:var(--bg);text-align:center;padding:.5rem;font-weight:700;letter-spacing:.05em}
+</style>
+</head>
+<body>
+<div class="switch">
+  <button data-t="A" class="on">A · Terre &amp; Cuivre</button>
+  <button data-t="B">B · Zellige</button>
+  <button data-t="C">C · Désert &amp; Nuit</button>
+  <button data-t="all">Voir les 3 à la suite</button>
+</div>
+<div id="themes"></div>
+
+<template id="tpl">
+  <div class="label"></div>
+  <nav><div class="wrap"><b>✿ Artisanat DZ</b><a>Catalogue</a><a>Mes commandes</a><span class="sp"></span><a>🛍 Panier <span class="pill">2</span></a><button class="btn bl">Créer un compte</button></div></nav>
+  <div class="wrap">
+    <div class="hero"><h1>L'artisanat algérien, livré partout dans le monde</h1><p>Tapis, cuivre, tenues traditionnelles et produits du terroir — directement des artisans.</p><button class="btn ba">Découvrir le catalogue</button></div>
+    <h2 class="t">Palette</h2><div class="sw"></div>
+    <div class="chips"><span class="chip on">Tout</span><span class="chip">Tenues</span><span class="chip">Tapis</span><span class="chip">Cuivre</span><span class="chip">Terroir</span></div>
+    <div class="grid">
+      <div class="card"><div class="img">🧶</div><div class="cb"><span class="badge">Tapis</span> <span class="badge ok">En stock</span><h3>Tapis berbère des Aurès</h3><span class="price">45 000 DA</span><div class="fx">≈ 300,00 € · 325,00 $</div></div></div>
+      <div class="card"><div class="img">🫖</div><div class="cb"><span class="badge">Cuivre</span> <span class="badge ok">En stock</span><h3>Plateau en cuivre gravé</h3><span class="price">12 000 DA</span><div class="fx">≈ 80,00 € · 86,70 $</div></div></div>
+      <div class="card"><div class="img">👗</div><div class="cb"><span class="badge">Tenues</span><h3>Karakou algérois brodé</h3><span class="price">68 000 DA</span><div class="fx">≈ 453,33 € · 491,30 $</div></div></div>
+      <div class="card"><div class="img">🫒</div><div class="cb"><span class="badge">Terroir</span> <span class="badge ok">En stock</span><h3>Huile d'olive de Kabylie 1 L</h3><span class="price">2 500 DA</span><div class="fx">≈ 16,67 € · 18,06 $</div></div></div>
+    </div>
+    <div class="row">
+      <div class="panel"><h3 style="margin-top:0">Panier</h3>
+        <div class="line"><span>Plateau en cuivre × 2</span><span>24 000 DA</span></div>
+        <div class="line"><span>Frais EMS (France, zone 2)</span><span>4 800 DA</span></div>
+        <div class="line tot"><span>Total</span><span>192,00 €</span></div>
+        <div style="display:flex;gap:.5rem;margin-top:.8rem"><button class="btn bp">Passer au paiement</button><button class="btn bo">Continuer</button></div>
+      </div>
+      <div class="panel"><h3 style="margin-top:0">Paiement (simulé)</h3>
+        <label class="mut">Numéro de carte</label><input value="4242 4242 4242 4242">
+        <div class="alert a-ok">✓ Commande payée (simulation)</div>
+        <div class="alert a-w">⚠ Tarifs EMS indicatifs</div>
+        <div class="alert a-e">✕ Numéro de carte invalide</div>
+      </div>
+    </div>
+  </div>
+  <footer><div class="wrap">1 € = 150 DA · 1 $ = 138,4 DA — mis à jour le 06/12/2026 · Développé par ETDLedger</div></footer>
+</template>
+
+<script>
+const T={A:{n:"A · Terre & Cuivre",c:[["Primaire","#A3411F"],["Survol","#7C2F15"],["Accent","#C8893E"],["Fond","#FAF6F0"],["Texte","#2B211B"],["Atténué","#6E6259"],["Succès","#5E7A3A"]]},
+B:{n:"B · Zellige",c:[["Primaire","#1F4E79"],["Survol","#163A5A"],["Accent","#D9A441"],["Secondaire","#B5532E"],["Fond","#FBF8F2"],["Texte","#1E2A33"],["Atténué","#6B7680"],["Succès","#2E7D5B"]]},
+C:{n:"C · Désert & Nuit",c:[["Primaire","#2D2A6E"],["Accent","#E3A33B"],["Secondaire","#C86B5A"],["Fond","#F5EFE6"],["Texte","#1C1A24"],["Atténué","#7A7268"],["Succès","#3F7D4E"]]}};
+const box=document.getElementById('themes'),tpl=document.getElementById('tpl');
+for(const k in T){const s=document.createElement('section');s.className='theme '+k+(k==='A'?' on':'');s.dataset.k=k;
+ s.appendChild(tpl.content.cloneNode(true));s.querySelector('.label').textContent='PALETTE '+T[k].n;
+ s.querySelector('.sw').innerHTML=T[k].c.map(([l,h])=>`<div><span style="background:${h}"></span><p><b>${l}</b><br>${h}</p></div>`).join('');box.appendChild(s);}
+document.querySelectorAll('.switch button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.switch button').forEach(x=>x.classList.toggle('on',x===b));
+ document.body.classList.toggle('all',b.dataset.t==='all');
+ document.querySelectorAll('.theme').forEach(s=>s.classList.toggle('on',s.dataset.k===b.dataset.t));});
+</script>
+</body>
+</html>

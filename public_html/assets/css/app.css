@@ -1,0 +1,51 @@
+/* =========================================================
+   Artisanat DZ — Styles (palette chaude : terre cuite, sable, cuivre)
+   ========================================================= */
+:root {
+  --brand: #9c3d1f;        /* terre cuite */
+  --brand-dark: #7a2e16;
+  --sand: #f7f1e8;         /* sable */
+  --copper: #c07a3a;       /* cuivre */
+  --ink: #2f241e;
+}
+body { background: var(--sand); color: var(--ink); }
+.bg-brand { background: var(--brand) !important; }
+.text-brand { color: var(--brand) !important; }
+
+.btn-brand { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn-brand:hover, .btn-brand:focus { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; }
+.btn-outline-brand { color: var(--brand); border-color: var(--brand); }
+.btn-outline-brand:hover, .btn-check:checked + .btn-outline-brand { background: var(--brand); color: #fff; }
+
+/* Bandeau d'accueil */
+.hero {
+  background: linear-gradient(135deg, var(--brand) 0%, var(--copper) 100%);
+  color: #fff; border-radius: 1rem; padding: 2rem 1.5rem;
+}
+.hero h1 { font-weight: 700; }
+
+/* Cartes produit */
+.product-card { border: 0; border-radius: .9rem; overflow: hidden; transition: transform .15s, box-shadow .15s; }
+.product-card:hover { transform: translateY(-3px); box-shadow: 0 .5rem 1.2rem rgba(0,0,0,.12); }
+.product-card .ratio img { object-fit: cover; }
+.product-card .card-title { font-size: 1rem; min-height: 2.4em; }
+.badge-cat { background: #efe1cf; color: var(--brand-dark); font-weight: 500; }
+
+/* Prix */
+.price-dzd { display: block; font-weight: 700; color: var(--brand); font-size: 1.1rem; }
+.price-fx { display: block; font-size: .85rem; color: #6c5f55; }
+
+/* Galerie produit */
+.gallery-main { border-radius: .9rem; object-fit: cover; background: #fff; }
+.gallery-thumb { width: 72px; height: 72px; object-fit: cover; border-radius: .5rem; cursor: pointer; opacity: .7; border: 2px solid transparent; }
+.gallery-thumb.active, .gallery-thumb:hover { opacity: 1; border-color: var(--brand); }
+
+/* Bouton panier collant (mobile) */
+.sticky-cart { position: fixed; right: 1rem; bottom: 1rem; z-index: 1030; border-radius: 2rem; }
+
+/* Cartes de formulaire de paiement */
+.test-card { background: #fff8e6; border: 1px dashed var(--copper); border-radius: .6rem; }
+
+.footer { background: #efe1cf; }
+.table thead th { white-space: nowrap; }
+.thumb-sm { width: 56px; height: 56px; object-fit: cover; border-radius: .4rem; }

@@ -1,0 +1,5 @@
+# Secrets : ne jamais versionner la vraie configuration
+public_html/config.php
+# Photos envoyées par les artisans (on garde .htaccess)
+public_html/uploads/*
+!public_html/uploads/.htaccess

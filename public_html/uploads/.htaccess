@@ -1,0 +1,20 @@
+# Dossier des photos envoyées : AUCUN script ne doit pouvoir s'exécuter ici.
+Options -Indexes -ExecCGI
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+  php_flag engine off
+</IfModule>
+<IfModule mod_php8.c>
+  php_flag engine off
+</IfModule>
+RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .php8 .phar .pl .py .cgi .sh
+RemoveType .php .phtml .php3 .php4 .php5 .php7 .php8 .phar
+# On n'autorise que les images
+<FilesMatch "(?i)\.(php|phtml|phar|pl|py|cgi|sh|html?|js|svg)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "(?i)\.(jpe?g|png|webp)$">
+  Header set X-Content-Type-Options "nosniff"
+</FilesMatch>

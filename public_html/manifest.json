@@ -1,0 +1,15 @@
+{
+  "name": "Artisanat DZ",
+  "short_name": "Artisanat DZ",
+  "description": "L'artisanat algérien livré dans le monde entier.",
+  "lang": "fr",
+  "start_url": "./index.php",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f1e8",
+  "theme_color": "#9c3d1f",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

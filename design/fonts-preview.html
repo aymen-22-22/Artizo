@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artisanat DZ — Aperçu des polices (mobile)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Poppins:wght@400;600;700&family=Manrope:wght@400;600;800&family=DM+Sans:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;800&family=Cairo:wght@400;600;800&family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#E9EEF3;font-family:system-ui,sans-serif;color:#1E2A33}
+header{text-align:center;padding:1.2rem 1rem .4rem}
+header h1{margin:0;font-size:1.3rem}header p{margin:.3rem 0 0;color:#6B7680;font-size:.9rem}
+.grid{display:flex;flex-wrap:wrap;gap:1.6rem;justify-content:center;padding:1.2rem}
+.item{text-align:center}
+.item h2{font-size:1rem;margin:0 0 .2rem}.item small{color:#6B7680;display:block;margin-bottom:.6rem;font-size:.78rem;max-width:300px}
+.phone{width:300px;height:620px;border-radius:36px;background:#111;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.scr{width:100%;height:100%;border-radius:28px;overflow:hidden;background:#FBF8F2;font-family:var(--f);display:flex;flex-direction:column;text-align:left}
+.bar{background:#1F4E79;color:#fff;padding:1.4rem .9rem .7rem;display:flex;justify-content:space-between;align-items:center}
+.bar b{font-weight:800;font-size:1.05rem}.bar span{font-size:1.1rem}
+.body{padding:.8rem;flex:1;overflow:hidden}
+.hero{background:linear-gradient(135deg,#1F4E79,#B5532E);color:#fff;border-radius:16px;padding:1rem}
+.hero h3{margin:0 0 .3rem;font-size:1.25rem;line-height:1.2;font-weight:800}
+.hero p{margin:0 0 .7rem;font-size:.8rem;opacity:.9}
+.btn{display:inline-block;background:#D9A441;color:#1a1a1a;border-radius:10px;padding:.45rem .9rem;font-weight:700;font-size:.85rem}
+.chips{display:flex;gap:.35rem;margin:.7rem 0;overflow:hidden}
+.chip{border:1.5px solid #1F4E79;color:#1F4E79;border-radius:20px;padding:.2rem .65rem;font-size:.75rem;white-space:nowrap;font-weight:600}.chip.on{background:#1F4E79;color:#fff}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.img{aspect-ratio:1;background:#E6EDF4;display:flex;align-items:center;justify-content:center;font-size:2rem}
+.cb{padding:.45rem .55rem .6rem}.cb h4{margin:0 0 .25rem;font-size:.78rem;font-weight:600;line-height:1.25}
+.p{color:#1F4E79;font-weight:800;font-size:.9rem}.fx{color:#6B7680;font-size:.68rem}
+.ar{direction:rtl;font-size:.8rem;color:#6B7680;margin-top:.6rem;text-align:right}
+.tab{display:flex;justify-content:space-around;border-top:1px solid #E6EDF4;background:#fff;padding:.5rem 0 .8rem;font-size:.65rem;color:#6B7680}
+.tab div{text-align:center}.tab .on{color:#1F4E79;font-weight:700}
+</style>
+</head>
+<body>
+<header><h1>Polices — aperçu mobile (palette B Zellige)</h1><p>Même écran, seule la police change. La ligne en arabe montre le rendu pour la version AR.</p></header>
+<div class="grid" id="g"></div>
+<template id="t">
+<div class="phone"><div class="scr">
+  <div class="bar"><b>✿ Artisanat DZ</b><span>🔍 🛍</span></div>
+  <div class="body">
+    <div class="hero"><h3>L'artisanat algérien, livré dans le monde</h3><p>Tapis, cuivre, tenues et terroir — direct des artisans.</p><span class="btn">Découvrir</span></div>
+    <div class="chips"><span class="chip on">Tout</span><span class="chip">Tenues</span><span class="chip">Tapis</span><span class="chip">Cuivre</span></div>
+    <div class="cards">
+      <div class="card"><div class="img">🧶</div><div class="cb"><h4>Tapis berbère des Aurès</h4><div class="p">45 000 DA</div><div class="fx">≈ 300 € · 325 $</div></div></div>
+      <div class="card"><div class="img">🫖</div><div class="cb"><h4>Plateau en cuivre gravé</h4><div class="p">12 000 DA</div><div class="fx">≈ 80 € · 86,70 $</div></div></div>
+    </div>
+    <div class="ar">الصناعة التقليدية الجزائرية — توصيل إلى العالم</div>
+  </div>
+  <div class="tab"><div class="on">🏠<br>Accueil</div><div>🗂<br>Catégories</div><div>🛍<br>Panier</div><div>👤<br>Compte</div></div>
+</div></div>
+</template>
+<script>
+const F=[
+["Inter","'Inter'","Très lisible sur petit écran, neutre et pro. Standard des apps modernes."],
+["Poppins","'Poppins'","Géométrique et arrondie, chaleureuse, très « app mobile »."],
+["Manrope","'Manrope'","Moderne et élégante, un peu premium. Bon pour une boutique haut de gamme."],
+["DM Sans","'DM Sans'","Douce et compacte, prend peu de place : idéale pour les grilles produits."],
+["Plus Jakarta Sans","'Plus Jakarta Sans'","Contemporaine, titres affirmés, style marketplace."],
+["Cairo","'Cairo'","Latin + arabe dans la même police : cohérent pour FR / EN / AR."],
+["Tajawal (+ Inter)","'Inter','Tajawal'","Inter pour le latin, Tajawal prend le relais automatiquement pour l'arabe. (Recommandé si AR)"]];
+const g=document.getElementById('g'),t=document.getElementById('t');
+F.forEach(([n,f,d],i)=>{const w=document.createElement('div');w.className='item';
+w.innerHTML=`<h2>${i+1}. ${n}</h2><small>${d}</small>`;w.appendChild(t.content.cloneNode(true));
+w.querySelector('.scr').style.setProperty('--f',f+',sans-serif');g.appendChild(w);});
+</script>
+</body>
+</html>

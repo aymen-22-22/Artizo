@@ -64,6 +64,22 @@ public_html/          ← contenu à envoyer dans public_html sur cPanel
    (service worker) et active automatiquement le cookie de session `secure`.
 9. Ouvrir le site, se connecter avec un compte démo. ✅
 
+## Déploiement par Git (cPanel « Git Version Control »)
+Alternative au FTP : le serveur récupère le code directement depuis GitHub.
+1. **Clé SSH** (le dépôt est privé) : cPanel → *SSH Access* → *Manage SSH Keys* → *Generate a New Key*
+   (sans phrase secrète), puis *Authorize*. Copier la clé **publique** et l'ajouter sur GitHub :
+   dépôt → *Settings* → *Deploy keys* → *Add deploy key* (lecture seule).
+2. cPanel → *Git™ Version Control* → *Create* :
+   - Clone URL : `git@github.com:aymen-22-22/Artizo.git`
+   - Repository Path : `/home/VOTRE_USER/repositories/Artizo` (**pas** dans public_html)
+3. Onglet *Pull or Deploy* : choisir la branche, *Update from Remote* (= git pull),
+   puis *Deploy HEAD Commit* → le fichier `.cpanel.yml` copie `public_html/` du dépôt vers `~/public_html`.
+4. Première fois seulement : créer `config.php` (étape 5 ci-dessus) et importer schema/seed.
+5. Mises à jour suivantes : pousser sur GitHub → cPanel → *Update from Remote* → *Deploy HEAD Commit*.
+
+`config.php` et les photos de `uploads/` ne sont jamais écrasés par le déploiement.
+Après une modification de CSS/JS, changer `CACHE_VERSION` dans `sw.js` pour que la PWA se mette à jour.
+
 ## Choix techniques à présenter au jury
 - **Taux de change** — convention : `settings.rate_eur` / `rate_usd` = **nombre de DZD pour 1 EUR / 1 USD**
   (ex. 150 → 1 500 DA = 10 €). Mise à jour automatique au chargement d'une page si les taux ont plus de 24 h :

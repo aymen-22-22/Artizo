@@ -1,10 +1,10 @@
 ---
 # Déploiement automatique cPanel (Git Version Control → « Deploy HEAD Commit »).
-# Copie UNIQUEMENT le contenu de public_html/ du dépôt vers ~/public_html.
+# Copie UNIQUEMENT le contenu de public_html/ du dépôt vers ~/artizo.etdledger.com (racine du sous-domaine).
 # - config.php n'est pas dans Git → il n'est jamais écrasé ;
 # - pas de suppression → les photos déjà dans uploads/ sont conservées ;
 # - schema.sql / seed.sql / README.md ne sont pas mis en ligne.
 deployment:
   tasks:
-    - export DEPLOYPATH="$HOME/public_html/"
+    - export DEPLOYPATH="$HOME/artizo.etdledger.com/"
     - /bin/cp -R public_html/. "$DEPLOYPATH"

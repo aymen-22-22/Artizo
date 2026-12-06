@@ -1,12 +1,20 @@
 /* =========================================================
-   Artisanat DZ — Styles (palette chaude : terre cuite, sable, cuivre)
+   Artisanat DZ — Styles (palette « Zellige » : bleu zellige, ocre safran, terre cuite)
    ========================================================= */
 :root {
-  --brand: #9c3d1f;        /* terre cuite */
-  --brand-dark: #7a2e16;
-  --sand: #f7f1e8;         /* sable */
-  --copper: #c07a3a;       /* cuivre */
-  --ink: #2f241e;
+  --brand: #1F4E79;        /* bleu zellige */
+  --brand-dark: #163A5A;   /* bleu nuit */
+  --sand: #FBF8F2;         /* ivoire (fond) */
+  --copper: #D9A441;       /* ocre safran (accent) */
+  --clay: #B5532E;         /* terre cuite (secondaire) */
+  --ink: #1E2A33;          /* ardoise */
+  --muted: #6B7680;        /* gris pierre */
+  --soft: #E6EDF4;         /* bleu très clair */
+  --success: #2E7D5B;      /* vert menthe */
+  --bs-success: #2E7D5B; --bs-success-rgb: 46,125,91;
+  --bs-warning: #D9A441; --bs-warning-rgb: 217,164,65;
+  --bs-link-color: #1F4E79; --bs-link-hover-color: #163A5A;
+  --bs-link-color-rgb: 31,78,121; --bs-link-hover-color-rgb: 22,58,90;
 }
 body { background: var(--sand); color: var(--ink); }
 .bg-brand { background: var(--brand) !important; }
@@ -19,7 +27,7 @@ body { background: var(--sand); color: var(--ink); }
 
 /* Bandeau d'accueil */
 .hero {
-  background: linear-gradient(135deg, var(--brand) 0%, var(--copper) 100%);
+  background: linear-gradient(135deg, var(--brand) 0%, var(--clay) 100%);
   color: #fff; border-radius: 1rem; padding: 2rem 1.5rem;
 }
 .hero h1 { font-weight: 700; }
@@ -29,11 +37,11 @@ body { background: var(--sand); color: var(--ink); }
 .product-card:hover { transform: translateY(-3px); box-shadow: 0 .5rem 1.2rem rgba(0,0,0,.12); }
 .product-card .ratio img { object-fit: cover; }
 .product-card .card-title { font-size: 1rem; min-height: 2.4em; }
-.badge-cat { background: #efe1cf; color: var(--brand-dark); font-weight: 500; }
+.badge-cat { background: var(--soft); color: var(--brand-dark); font-weight: 500; }
 
 /* Prix */
 .price-dzd { display: block; font-weight: 700; color: var(--brand); font-size: 1.1rem; }
-.price-fx { display: block; font-size: .85rem; color: #6c5f55; }
+.price-fx { display: block; font-size: .85rem; color: var(--muted); }
 
 /* Galerie produit */
 .gallery-main { border-radius: .9rem; object-fit: cover; background: #fff; }
@@ -44,8 +52,9 @@ body { background: var(--sand); color: var(--ink); }
 .sticky-cart { position: fixed; right: 1rem; bottom: 1rem; z-index: 1030; border-radius: 2rem; }
 
 /* Cartes de formulaire de paiement */
-.test-card { background: #fff8e6; border: 1px dashed var(--copper); border-radius: .6rem; }
+.test-card { background: #FBF3E2; border: 1px dashed var(--copper); border-radius: .6rem; }
 
-.footer { background: #efe1cf; }
+.footer { background: var(--soft); }
+.form-control:focus, .form-select:focus { border-color: var(--copper); box-shadow: 0 0 0 .2rem rgba(217,164,65,.25); }
 .table thead th { white-space: nowrap; }
 .thumb-sm { width: 56px; height: 56px; object-fit: cover; border-radius: .4rem; }

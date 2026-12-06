@@ -5,7 +5,7 @@
  *  - les formulaires (POST) ne passent jamais par le cache.
  * Changer CACHE_VERSION pour forcer la mise à jour après une modification.
  */
-const CACHE_VERSION = 'adz-v1';
+const CACHE_VERSION = 'adz-v2';
 const STATIC_FILES = [
   'offline.html',
   'assets/css/app.css',

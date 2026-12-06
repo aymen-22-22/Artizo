@@ -14,7 +14,7 @@ $appName = $config['app_name'];
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= e(isset($pageTitle) ? $pageTitle . ' — ' . $appName : $appName) ?></title>
   <meta name="description" content="Artisanat algérien authentique livré dans le monde entier.">
-  <meta name="theme-color" content="#9c3d1f">
+  <meta name="theme-color" content="#1F4E79">
   <link rel="manifest" href="<?= e(url('manifest.json')) ?>">
   <link rel="icon" href="<?= e(url('assets/icons/icon-192.png')) ?>">
   <link rel="apple-touch-icon" href="<?= e(url('assets/icons/icon-192.png')) ?>">

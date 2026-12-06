@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artisanat DZ — Choix des composants</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#1F4E79;--ph:#163A5A;--acc:#D9A441;--clay:#B5532E;--bg:#FBF8F2;--ink:#1E2A33;--mut:#6B7680;--soft:#E6EDF4;--ok:#2E7D5B}
+*{box-sizing:border-box}
+body{margin:0;background:#E9EEF3;font-family:Inter,Tajawal,system-ui,sans-serif;color:var(--ink)}
+header.top{text-align:center;padding:1.4rem 1rem .5rem}
+header.top h1{margin:0;font-size:1.35rem}header.top p{margin:.35rem auto 0;color:var(--mut);font-size:.9rem;max-width:640px}
+nav.toc{position:sticky;top:0;z-index:5;background:#fff;display:flex;gap:.4rem;overflow-x:auto;padding:.6rem;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+nav.toc a{white-space:nowrap;font-size:.8rem;text-decoration:none;color:var(--p);border:1px solid var(--soft);border-radius:2rem;padding:.3rem .7rem;font-weight:600}
+section.q{max-width:1150px;margin:1.6rem auto;padding:0 1rem}
+section.q h2{font-size:1.1rem;margin:0}section.q>p{color:var(--mut);font-size:.85rem;margin:.25rem 0 .8rem}
+.opts{display:flex;gap:1.2rem;flex-wrap:wrap}
+.opt{background:#fff;border-radius:16px;padding:.8rem;box-shadow:0 2px 10px rgba(0,0,0,.05);width:300px}
+.opt h3{margin:0 0 .15rem;font-size:.9rem}.opt h3 .code{background:var(--p);color:#fff;border-radius:6px;padding:.05rem .4rem;margin-right:.35rem;font-size:.8rem}
+.opt small{display:block;color:var(--mut);font-size:.75rem;margin-bottom:.6rem;min-height:2.2em}
+.opt .rec{color:var(--ok);font-weight:700}
+.scr{background:var(--bg);border-radius:14px;padding:.8rem;min-height:120px;position:relative;overflow:hidden}
+.scr.tall{min-height:330px;padding:0;display:flex;flex-direction:column}
+/* buttons */
+.b{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;font:600 .9rem Inter,sans-serif;padding:.7rem 1.1rem;border:0;margin:.2rem 0;cursor:pointer;min-height:44px}
+.bp{background:var(--p);color:#fff}.bo{background:#fff;color:var(--p);border:1.5px solid var(--p)}.bg{background:transparent;color:var(--p)}
+.ba{background:var(--acc);color:#1a1a1a}.bt{background:var(--soft);color:var(--p)}
+.w{width:100%}
+/* product */
+.pimg{aspect-ratio:1;background:linear-gradient(135deg,#dfe7ef,#f2e6d6);display:flex;align-items:center;justify-content:center;font-size:2.2rem;position:relative}
+.pc{overflow:hidden}.pc .cb{padding:.5rem .55rem .65rem}
+.pc h4{margin:0 0 .2rem;font-size:.78rem;font-weight:600;line-height:1.25}
+.pr{color:var(--p);font-weight:800;font-size:.9rem}.fx{color:var(--mut);font-size:.68rem}
+.art{font-size:.68rem;color:var(--mut);margin-bottom:.15rem}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.bdg{display:inline-block;font-size:.65rem;font-weight:700;border-radius:20px;padding:.12rem .45rem}
+.over{position:absolute;top:6px;left:6px}.over-r{position:absolute;top:6px;right:6px}
+.qa{position:absolute;bottom:6px;right:6px;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--p);display:flex;align-items:center;justify-content:center;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.heart{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;font-size:.8rem}
+/* misc */
+.bar{background:var(--p);color:#fff;padding:.8rem .8rem;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:.95rem}
+.tab{margin-top:auto;display:flex;justify-content:space-around;background:#fff;border-top:1px solid var(--soft);padding:.45rem 0 .6rem;font-size:.62rem;color:var(--mut)}
+.tab div{text-align:center}.tab .on{color:var(--p);font-weight:700}
+.sticky{display:flex;align-items:center;gap:.6rem;background:#fff;padding:.6rem .7rem;box-shadow:0 -3px 10px rgba(0,0,0,.07)}
+.in{width:100%;font:400 .9rem Inter;padding:.7rem .8rem;border:1px solid #d5dbe1;background:#fff;color:var(--ink);min-height:44px;margin:.15rem 0 .5rem}
+.lab{font-size:.75rem;font-weight:600;color:var(--ink)}
+.chip{display:inline-block;font-size:.75rem;font-weight:600;padding:.35rem .75rem;margin:.15rem .1rem;white-space:nowrap}
+.alert{font-size:.8rem;padding:.6rem .75rem;border-radius:10px;margin:.3rem 0}
+.choose{max-width:1150px;margin:2rem auto 3rem;padding:1rem 1.2rem;background:#fff;border-radius:16px;font-size:.9rem}
+.choose code{background:var(--soft);padding:.1rem .35rem;border-radius:4px}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Choix des composants — aperçus mobile</h1>
+  <p>Chaque section = une question. Réponds avec les codes, par ex. <b>1A, 2B, 3A, 4A+C…</b> Les options marquées ✓ sont mes recommandations. Palette B + Inter / Tajawal partout.</p>
+</header>
+<nav class="toc" id="toc"></nav>
+<div id="root"></div>
+<div class="choose"><b>Comment répondre :</b> envoie une ligne du genre <code>1A 2A 3B 4A 5A+B+D 6C 7A 8B 9A 10A 11B 12A</code>. Tu peux mixer (« 3A mais avec les couleurs de 3B ») ou cumuler pour les sections « plusieurs choix ».</div>
+
+<script>
+const cardBase=(extra='',art='')=>`<div class="pimg">🧶${extra}</div><div class="cb">${art}<h4>Tapis berbère des Aurès</h4><div class="pr">45 000 DA</div><div class="fx">≈ 300 € · 325 $</div></div>`;
+const card2=(extra='',art='')=>`<div class="pimg">🫖${extra}</div><div class="cb">${art}<h4>Plateau en cuivre gravé</h4><div class="pr">12 000 DA</div><div class="fx">≈ 80 € · 86,70 $</div></div>`;
+const S=[
+{t:"Forme des boutons",d:"Le rayon des coins, appliqué à tous les boutons et champs.",o:[
+ ["A","Arrondi 12 px","Moderne, doux, style app iOS / Material 3.",1,`<button class="b bp w" style="border-radius:12px">Ajouter au panier</button><button class="b bo w" style="border-radius:12px">Voir le panier</button>`],
+ ["B","Pilule","Bords entièrement ronds, très « app mobile », ludique.",0,`<button class="b bp w" style="border-radius:99px">Ajouter au panier</button><button class="b bo w" style="border-radius:99px">Voir le panier</button>`],
+ ["C","Légèrement arrondi 6 px","Sobre, classique, plus « site web ».",0,`<button class="b bp w" style="border-radius:6px">Ajouter au panier</button><button class="b bo w" style="border-radius:6px">Voir le panier</button>`]]},
+{t:"Hiérarchie des boutons",d:"Comment distinguer l'action principale des actions secondaires.",o:[
+ ["A","Plein bleu / contour / texte","Principal bleu plein, secondaire en contour, tertiaire en simple lien.",1,`<button class="b bp w" style="border-radius:12px">Passer au paiement</button><button class="b bo w" style="border-radius:12px">Continuer mes achats</button><button class="b bg w">Vider le panier</button>`],
+ ["B","Ocre pour l'achat","L'action d'achat en ocre safran (attire l'œil), le reste en bleu.",0,`<button class="b ba w" style="border-radius:12px">Passer au paiement</button><button class="b bp w" style="border-radius:12px">Continuer mes achats</button><button class="b bg w">Vider le panier</button>`],
+ ["C","Plein / teinté","Principal plein, secondaire en fond bleu clair (plus doux que le contour).",0,`<button class="b bp w" style="border-radius:12px">Passer au paiement</button><button class="b bt w" style="border-radius:12px">Continuer mes achats</button><button class="b bg w">Vider le panier</button>`]]},
+{t:"Bouton d'action sur mobile (fiche produit / panier)",d:"Où placer « Ajouter au panier » et « Payer ».",o:[
+ ["A","Barre collante en bas","Prix à gauche, bouton à droite, toujours visible au-dessus des onglets.",1,`<div class="scr tall"><div class="bar">‹ Tapis berbère</div><div class="pimg" style="aspect-ratio:16/10">🧶</div><div style="padding:.6rem;font-size:.75rem;color:var(--mut)">Tissé à la main dans les Aurès, laine naturelle…</div><div style="margin-top:auto" class="sticky"><div><div class="pr">45 000 DA</div><div class="fx">≈ 300 €</div></div><button class="b bp" style="border-radius:12px;flex:1">Ajouter au panier</button></div><div class="tab" style="margin-top:0"><div class="on">🏠<br>Accueil</div><div>🗂<br>Catég.</div><div>🛍<br>Panier</div><div>👤<br>Compte</div></div></div>`],
+ ["B","Grand bouton dans la page","Pleine largeur sous le prix, défile avec la page.",0,`<div class="scr tall"><div class="bar">‹ Tapis berbère</div><div class="pimg" style="aspect-ratio:16/10">🧶</div><div style="padding:.6rem"><div class="pr">45 000 DA</div><div class="fx">≈ 300 €</div><button class="b bp w" style="border-radius:12px;margin-top:.5rem">Ajouter au panier</button><div style="font-size:.75rem;color:var(--mut)">Tissé à la main dans les Aurès…</div></div><div class="tab"><div class="on">🏠<br>Accueil</div><div>🗂<br>Catég.</div><div>🛍<br>Panier</div><div>👤<br>Compte</div></div></div>`],
+ ["C","Bouton flottant rond","Bouton rond « + » flottant en bas à droite (FAB).",0,`<div class="scr tall"><div class="bar">‹ Tapis berbère</div><div class="pimg" style="aspect-ratio:16/10">🧶</div><div style="padding:.6rem"><div class="pr">45 000 DA</div><div class="fx">≈ 300 €</div><div style="font-size:.75rem;color:var(--mut)">Tissé à la main dans les Aurès…</div></div><div style="position:absolute;right:14px;bottom:62px;width:52px;height:52px;border-radius:50%;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:0 4px 12px rgba(0,0,0,.25)">🛍</div><div class="tab"><div class="on">🏠<br>Accueil</div><div>🗂<br>Catég.</div><div>🛍<br>Panier</div><div>👤<br>Compte</div></div></div>`]]},
+{t:"Style des cartes produit",d:"L'allure générale de chaque produit dans la grille.",o:[
+ ["A","Blanche + ombre douce","Carte blanche arrondie 14 px, ombre légère.",1,`<div class="g2"><div class="pc" style="background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.07)">${cardBase()}</div><div class="pc" style="background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.07)">${card2()}</div></div>`],
+ ["B","Sans cadre (style Etsy)","Juste l'image arrondie et le texte dessous, sur le fond ivoire.",0,`<div class="g2"><div class="pc"><div style="border-radius:14px;overflow:hidden">${cardBase().split('<div class="cb">')[0]}</div><div class="cb" style="padding:.4rem .1rem"><h4>Tapis berbère des Aurès</h4><div class="pr">45 000 DA</div><div class="fx">≈ 300 € · 325 $</div></div></div><div class="pc"><div style="border-radius:14px;overflow:hidden">${card2().split('<div class="cb">')[0]}</div><div class="cb" style="padding:.4rem .1rem"><h4>Plateau en cuivre gravé</h4><div class="pr">12 000 DA</div><div class="fx">≈ 80 € · 86,70 $</div></div></div></div>`],
+ ["C","Contour fin","Bordure fine, sans ombre, très net.",0,`<div class="g2"><div class="pc" style="background:#fff;border-radius:12px;border:1px solid #dde3ea">${cardBase()}</div><div class="pc" style="background:#fff;border-radius:12px;border:1px solid #dde3ea">${card2()}</div></div>`]]},
+{t:"Contenu des cartes (plusieurs choix)",d:"Les infos affichées sur chaque carte. Tu peux en cumuler plusieurs : ex. 5A+B+D.",o:[
+ ["A","Prix DA + €/$","Les deux devises (actuel).",1,`<div class="g2"><div class="pc" style="background:#fff;border-radius:14px">${cardBase()}</div></div>`],
+ ["B","Artisan + wilaya","« Fatima · Tizi Ouzou » au-dessus du titre : histoire et confiance.",1,`<div class="g2"><div class="pc" style="background:#fff;border-radius:14px">${cardBase('','<div class="art">👤 Fatima · Tizi Ouzou</div>')}</div></div>`],
+ ["C","Ajout rapide « + »","Petit bouton rond sur l'image pour ajouter sans ouvrir la fiche.",0,`<div class="g2"><div class="pc" style="background:#fff;border-radius:14px">${cardBase('<span class="qa">+</span>')}</div></div>`],
+ ["D","Badges stock","« Plus que 2 », « Rupture », « Nouveau » sur l'image.",1,`<div class="g2"><div class="pc" style="background:#fff;border-radius:14px">${cardBase('<span class="bdg over" style="background:var(--clay);color:#fff">Plus que 2</span>')}</div><div class="pc" style="background:#fff;border-radius:14px">${card2('<span class="bdg over" style="background:var(--ok);color:#fff">Nouveau</span>')}</div></div>`],
+ ["E","Favori ♡","Cœur pour sauvegarder (nécessite une liste de favoris).",0,`<div class="g2"><div class="pc" style="background:#fff;border-radius:14px">${cardBase('<span class="heart">♡</span>')}</div></div>`]]},
+{t:"Style des badges",d:"Catégorie, stock, statut de commande.",o:[
+ ["A","Teinté doux","Fond pâle, texte foncé de la même couleur.",1,`<span class="bdg" style="background:var(--soft);color:var(--p)">Tapis</span> <span class="bdg" style="background:#e3f1ea;color:var(--ok)">En stock</span> <span class="bdg" style="background:#fbefd9;color:#7a5612">En attente</span> <span class="bdg" style="background:#f6e3dc;color:var(--clay)">Plus que 2</span>`],
+ ["B","Plein","Fond couleur vive, texte blanc.",0,`<span class="bdg" style="background:var(--p);color:#fff">Tapis</span> <span class="bdg" style="background:var(--ok);color:#fff">En stock</span> <span class="bdg" style="background:var(--acc);color:#1a1a1a">En attente</span> <span class="bdg" style="background:var(--clay);color:#fff">Plus que 2</span>`],
+ ["C","Point + texte","Petite pastille de couleur + texte simple, très discret.",0,`<span style="font-size:.75rem;margin-right:.6rem"><span style="color:var(--ok)">●</span> En stock</span><span style="font-size:.75rem;margin-right:.6rem"><span style="color:var(--acc)">●</span> En attente</span><span style="font-size:.75rem"><span style="color:var(--clay)">●</span> Plus que 2</span>`]]},
+{t:"En-tête (barre du haut) sur mobile",d:"Ce qu'on voit tout en haut de chaque page.",o:[
+ ["A","Bleu plein + recherche","Bandeau bleu avec logo, et la barre de recherche juste dessous.",1,`<div class="scr" style="padding:0"><div class="bar" style="flex-direction:column;align-items:stretch;gap:.5rem"><div style="display:flex;justify-content:space-between"><span>✿ Artisanat DZ</span><span>🌐</span></div><input class="in" style="margin:0;border:0;border-radius:10px" placeholder="🔍 Rechercher un tapis, cuivre…"></div></div>`],
+ ["B","Blanc minimal","Fond blanc, logo bleu, icône recherche ; plus léger et élégant.",0,`<div class="scr" style="padding:0"><div class="bar" style="background:#fff;color:var(--p);border-bottom:1px solid var(--soft)"><span>✿ Artisanat DZ</span><span>🔍 🌐</span></div></div>`],
+ ["C","Ivoire + grand titre","Pas de barre : grand titre « Bonjour 👋 » et recherche arrondie (style app moderne).",0,`<div class="scr"><div style="display:flex;justify-content:space-between;font-size:.75rem;color:var(--mut)"><span>✿ Artisanat DZ</span><span>🌐</span></div><div style="font-size:1.3rem;font-weight:800;margin:.3rem 0 .5rem">Découvrez l'artisanat<br>algérien</div><input class="in" style="border-radius:99px;margin:0" placeholder="🔍 Rechercher…"></div>`]]},
+{t:"Bannière d'accueil (hero)",d:"Le premier bloc de la page d'accueil.",o:[
+ ["A","Dégradé bleu → terre cuite","Texte blanc sur dégradé (actuel, amélioré).",0,`<div style="background:linear-gradient(135deg,var(--p),var(--clay));color:#fff;border-radius:16px;padding:1rem"><b style="font-size:1.1rem">L'artisanat algérien, livré dans le monde</b><p style="font-size:.75rem;opacity:.9;margin:.3rem 0 .6rem">Direct des artisans, envoi EMS.</p><button class="b ba" style="border-radius:12px;min-height:36px;padding:.4rem .9rem">Découvrir</button></div>`],
+ ["B","Photo + voile sombre","Grande photo produit avec texte par-dessus (le plus pro, nécessite une belle photo).",1,`<div style="background:linear-gradient(0deg,rgba(15,30,45,.85),rgba(15,30,45,.15)),linear-gradient(135deg,#b88a5a,#6b4a2e);color:#fff;border-radius:16px;padding:1rem;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end"><b style="font-size:1.1rem">Tapis, cuivre & tenues — faits main</b><p style="font-size:.75rem;opacity:.9;margin:.3rem 0 .6rem">Livraison dans 50+ pays.</p><button class="b bp" style="border-radius:12px;min-height:36px;padding:.4rem .9rem;align-self:flex-start;background:#fff;color:var(--p)">Découvrir</button></div>`],
+ ["C","Carrousel de catégories","Cartes défilantes horizontalement (Tenues, Tapis, Cuivre, Terroir).",0,`<div style="display:flex;gap:.5rem;overflow:hidden">${['🧶 Tapis','👗 Tenues','🫖 Cuivre'].map((x,i)=>`<div style="min-width:120px;height:130px;border-radius:14px;padding:.6rem;color:#fff;display:flex;align-items:flex-end;font-weight:700;background:${['var(--p)','var(--clay)','#8a6a2a'][i]}">${x}</div>`).join('')}</div>`]]},
+{t:"Catégories",d:"Comment l'utilisateur filtre par catégorie.",o:[
+ ["A","Puces défilantes","Ligne de puces horizontales, défile au doigt.",1,`<div style="white-space:nowrap;overflow:hidden">${['Tout','Tenues','Tapis','Cuivre','Terroir'].map((x,i)=>`<span class="chip" style="border-radius:99px;${i?'border:1.5px solid var(--p);color:var(--p)':'background:var(--p);color:#fff'}">${x}</span>`).join('')}</div>`],
+ ["B","Tuiles avec icône","Grille 4 colonnes d'icônes rondes + nom (style app de livraison).",0,`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:.3rem;text-align:center;font-size:.68rem;font-weight:600">${['👗 Tenues','🧶 Tapis','🫖 Cuivre','🫒 Terroir'].map(x=>{const[a,b]=x.split(' ');return `<div><div style="width:50px;height:50px;margin:0 auto .25rem;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:1.4rem">${a}</div>${b}</div>`}).join('')}</div>`],
+ ["C","Liste déroulante","Un simple menu déroulant + recherche (actuel).",0,`<select class="in" style="border-radius:12px"><option>Toutes les catégories</option></select>`]]},
+{t:"Champs de formulaire",d:"Connexion, inscription, paiement, ajout produit.",o:[
+ ["A","Encadré, label au-dessus","Label en gras au-dessus, champ blanc à bord gris.",1,`<div class="lab">Email</div><input class="in" style="border-radius:12px" value="client@demo.fr"><div class="lab">Mot de passe</div><input class="in" style="border-radius:12px" type="password" value="12345678">`],
+ ["B","Rempli (Material)","Fond gris-bleu clair, sans bordure, trait en bas.",0,`<div class="lab">Email</div><input class="in" style="border:0;border-bottom:2px solid var(--p);background:var(--soft);border-radius:10px 10px 0 0" value="client@demo.fr"><div class="lab">Mot de passe</div><input class="in" style="border:0;border-bottom:2px solid #c3ccd5;background:var(--soft);border-radius:10px 10px 0 0" type="password" value="12345678">`],
+ ["C","Label flottant","Le label est dans le champ et remonte quand on écrit (Bootstrap floating).",0,`<div style="position:relative"><span style="position:absolute;left:.8rem;top:.35rem;font-size:.65rem;color:var(--mut)">Email</span><input class="in" style="border-radius:12px;padding-top:1.1rem" value="client@demo.fr"></div><div style="position:relative"><span style="position:absolute;left:.8rem;top:.35rem;font-size:.65rem;color:var(--mut)">Mot de passe</span><input class="in" style="border-radius:12px;padding-top:1.1rem" type="password" value="12345678"></div>`]]},
+{t:"Messages (succès, erreur…)",d:"Retour après une action : ajout au panier, paiement, erreur.",o:[
+ ["A","Bandeau en haut de page","Alerte colorée sous l'en-tête (actuel, restylé).",0,`<div class="alert" style="background:#e3f1ea;color:var(--ok);border-left:4px solid var(--ok)">✓ Produit ajouté au panier</div><div class="alert" style="background:#fbe9e7;color:#a12a1a;border-left:4px solid #c0392b">✕ Numéro de carte invalide</div>`],
+ ["B","Toast en bas","Petite bulle sombre qui apparaît au-dessus des onglets puis disparaît (style app).",1,`<div class="scr tall" style="min-height:170px"><div style="flex:1"></div><div style="margin:0 .6rem .5rem;background:#1E2A33;color:#fff;border-radius:12px;padding:.65rem .8rem;font-size:.8rem;display:flex;justify-content:space-between"><span>✓ Ajouté au panier</span><b style="color:var(--acc)">Voir</b></div><div class="tab" style="margin-top:0"><div class="on">🏠<br>Accueil</div><div>🗂<br>Catég.</div><div>🛍<br>Panier</div><div>👤<br>Compte</div></div></div>`],
+ ["C","Erreur sous le champ","Les erreurs de formulaire s'affichent directement sous le champ concerné, en rouge.",1,`<div class="lab">Numéro de carte</div><input class="in" style="border-radius:12px;border-color:#c0392b;margin-bottom:.2rem" value="4242 4242 4242 4241"><div style="color:#c0392b;font-size:.72rem">Ce numéro de carte n'est pas valide.</div>`]]},
+{t:"Écrans vides",d:"Panier vide, aucune commande, aucun produit trouvé.",o:[
+ ["A","Illustration + bouton","Grande icône, phrase sympa, bouton d'action.",1,`<div style="text-align:center;padding:.6rem"><div style="width:70px;height:70px;border-radius:50%;background:var(--soft);margin:0 auto .5rem;display:flex;align-items:center;justify-content:center;font-size:2rem">🛍</div><b>Votre panier est vide</b><p style="font-size:.75rem;color:var(--mut);margin:.3rem 0 .6rem">Découvrez les créations de nos artisans.</p><button class="b bp" style="border-radius:12px">Voir le catalogue</button></div>`],
+ ["B","Texte simple","Une phrase et un lien (actuel).",0,`<p style="font-size:.85rem">Votre panier est vide. <a style="color:var(--p)">Voir le catalogue</a></p>`],
+ ["C","Suggestions produits","Message court + 2 produits suggérés pour relancer l'achat.",0,`<b style="font-size:.85rem">Votre panier est vide</b><p style="font-size:.72rem;color:var(--mut);margin:.2rem 0 .5rem">Vous aimerez peut-être :</p><div class="g2"><div class="pc" style="background:#fff;border-radius:12px">${cardBase()}</div><div class="pc" style="background:#fff;border-radius:12px">${card2()}</div></div>`]]},
+];
+const root=document.getElementById('root'),toc=document.getElementById('toc');
+S.forEach((s,i)=>{const n=i+1;toc.innerHTML+=`<a href="#q${n}">${n}. ${s.t.split(' (')[0]}</a>`;
+ root.innerHTML+=`<section class="q" id="q${n}"><h2>${n}. ${s.t}</h2><p>${s.d}</p><div class="opts">${s.o.map(([c,ti,de,r,h])=>`<div class="opt"><h3><span class="code">${n}${c}</span>${ti} ${r?'<span class="rec">✓</span>':''}</h3><small>${de}</small><div class="scr${h.includes('scr tall')?'" style="padding:0;background:none':''}">${h}</div></div>`).join('')}</div></section>`;});
+</script>
+</body>
+</html>
